@@ -1,6 +1,6 @@
 # mateo-projects
 
-Things Mateo Ossio builds to show: working demos, tools and write-ups. Shown at
+Things Mateo Sanchez de Lozada builds to show: working demos, tools and write-ups. Shown at
 https://mateoossio.com/projects/ (the main site fetches these pages from this site).
 
 ## Rules for everything in this repository
