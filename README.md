@@ -9,6 +9,9 @@ https://mateoossio.com/projects/ (the main site fetches these pages from this si
 3. One folder per project under `projects/`. A project's first commit is the day it was added.
 4. Plain HTML, CSS and JavaScript. No build step, no framework, nothing collected from visitors.
 
+## How it is published
+A push to `main` deploys this repository to Cloudflare Pages (site `mateo-projects`); mateoossio.com/projects shows it.
+
 ## Projects
 | Folder | What it is | Added |
 |---|---|---|
