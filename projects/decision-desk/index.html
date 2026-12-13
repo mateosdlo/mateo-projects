@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corner Loaf: five decisions | Decision desk demo</title>
+<meta name="description" content="A working decision desk: five decisions for an invented bakery, each with context, options and a recommendation. A demo by Mateo Ossio.">
+<link rel="canonical" href="https://mateoossio.com/projects/decision-desk/">
+<meta property="og:title" content="Corner Loaf needs five decisions">
+<meta property="og:description" content="A working decision desk: five decisions for an invented bakery, each with context, options and a recommendation.">
+<meta property="og:url" content="https://mateoossio.com/projects/decision-desk/">
+<link rel="stylesheet" href="desk.css">
+</head>
+<body>
+<header class="top">
+  <p class="eyebrow">Decision desk demo</p>
+  <h1>Corner Loaf needs five decisions</h1>
+  <p class="lede">You manage a bakery-cafe with three locations. Each card gives you the facts, the options and a recommendation. Pick one per card.</p>
+  <div class="progress" aria-live="polite">
+    <div class="bar"><span id="bar-fill"></span></div>
+    <p id="progress-text">0 of 5 decided</p>
+  </div>
+</header>
+<nav class="strip" id="strip" aria-label="Decisions"></nav>
+<main id="cards"></main>
+<section id="summary" class="summary" hidden aria-live="polite"></section>
+<footer class="foot">
+  <p>Corner Loaf, its people and its numbers are invented. Your answers stay on this device; nothing is sent anywhere.</p>
+  <p>Built by <a href="https://mateoossio.com/">Mateo Ossio</a>. <a href="../">More projects</a></p>
+</footer>
+<script src="desk.js"></script>
+</body>
+</html>
