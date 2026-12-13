@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Projects | Mateo Sanchez de Lozada</title>
-<meta name="description" content="Things Mateo Sanchez de Lozada has built: working demos, tools and write-ups.">
+<meta name="description" content="Things Mateo Sanchez de Lozada has built.">
 <link rel="canonical" href="https://mateoossio.com/projects/">
 <style>
 :root{color-scheme:light;--bg:#FAF8F2;--card:#FFFFFF;--tonal-soft:#F6F3EB;--ink:#1A1A18;--muted:#5F5E5A;--soft:#6E6C66;--info:#1F5FA0;
@@ -38,8 +38,12 @@ a.card.feature{grid-column:1/-1}
 @media (min-width:820px){a.card.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:36px;align-items:center}
   a.card.feature .txt{display:flex;flex-direction:column;gap:14px}}
 .txt{display:flex;flex-direction:column;gap:14px}
-footer{color:var(--muted);font-size:.88rem;margin-top:40px}
-footer a{color:var(--info);display:inline-block;padding:12px 0}
+footer{margin-top:40px}
+.sitefoot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 4px;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.sitefoot a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:center;padding:0 10px}
+.sitefoot a:hover{color:var(--ink)}
+.sitefoot span{color:var(--soft)}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -47,14 +51,14 @@ footer a{color:var(--info);display:inline-block;padding:12px 0}
 <div class="wrap">
   <p class="kicker"><a href="https://mateoossio.com/">mateoossio.com</a> / Projects</p>
   <h1>Projects</h1>
-  <p class="lede">Things I have built. Each one runs right here, uses invented data, and was made from scratch for this page.</p>
+  <p class="lede">Things I have built.</p>
   <div class="grid">
     <a class="card feature" href="decision-desk/">
       <div class="txt">
         <div class="icon" aria-hidden="true">5</div>
         <h2>Decision desk demo</h2>
-        <p>Answer five decisions for an invented bakery-cafe. Each card gives the facts, the options and a recommendation, and the desk keeps score as you go.</p>
-        <div class="meta"><span class="chip">About 5 minutes</span><span class="chip">Works on a phone</span><span class="chip">Nothing collected</span></div>
+        <p>Five decisions for a small bakery-cafe chain. Each card gives the facts, the options and a recommendation.</p>
+        <div class="meta"><span class="chip">About 5 minutes</span><span class="chip">Works on a phone</span></div>
         <span class="open">Open the demo</span>
       </div>
       <ol class="pv" aria-hidden="true">
@@ -66,7 +70,7 @@ footer a{color:var(--info);display:inline-block;padding:12px 0}
       </ol>
     </a>
   </div>
-  <footer><a href="https://mateoossio.com/">Mateo Sanchez de Lozada</a></footer>
+  <footer><nav class="sitefoot" aria-label="Site"><a href="https://mateoossio.com/">Home</a><span aria-hidden="true">|</span><a href="https://ca.linkedin.com/in/mateo-sanchez-de-lozada-86b74954" target="_blank" rel="noopener">LI</a><span aria-hidden="true">|</span><a href="https://mateoossio.com/privacy">Privacy</a></nav></footer>
 </div>
 </body>
 </html>
