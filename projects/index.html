@@ -14,7 +14,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip;
   font:16px/1.55 "Roboto Flex",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-.wrap{max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,56px) var(--pad) 48px}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(12px,3vw,28px) var(--pad) 48px}
 .kicker{margin:0 0 6px;font-size:.9rem;color:var(--muted)}
 .kicker a{color:var(--muted);text-decoration:none;display:inline-block;padding:12px 0;margin:-12px 0}
 .kicker a:hover{color:var(--ink);text-decoration:underline}
@@ -38,6 +38,10 @@ a.card.feature{grid-column:1/-1}
 @media (min-width:820px){a.card.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:36px;align-items:center}
   a.card.feature .txt{display:flex;flex-direction:column;gap:14px}}
 .txt{display:flex;flex-direction:column;gap:14px}
+.sitenav{display:flex;flex-wrap:wrap;gap:0 18px;margin:0 0 8px;font-size:.7rem;letter-spacing:2px;text-transform:uppercase}
+.sitenav a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.sitenav a:hover,.sitenav a[aria-current]{color:var(--ink)}
+.sitenav a[aria-current]{font-weight:600}
 footer{margin-top:40px}
 .sitefoot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 4px;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
 .sitefoot a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:center;padding:0 10px}
@@ -49,7 +53,7 @@ footer{margin-top:40px}
 </head>
 <body>
 <div class="wrap">
-  <p class="kicker"><a href="https://mateoossio.com/">mateoossio.com</a> / Projects</p>
+  <nav class="sitenav" aria-label="Main"><a href="https://mateoossio.com/">Home</a><a href="https://mateoossio.com/about">About</a><a href="https://mateoossio.com/projects/" aria-current="page">Projects</a><a href="https://mateoossio.com/contact">Contact</a></nav>
   <h1>Projects</h1>
   <p class="lede">Things I have built.</p>
   <div class="grid">
