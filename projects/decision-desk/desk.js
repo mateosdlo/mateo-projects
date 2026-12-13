@@ -113,6 +113,7 @@
     }
   ];
 
+  var TINTS = [["#DFE9F4", "#1F5FA0"], ["#F8EBD0", "#8B5A0E"], ["#E5F1EA", "#1F6A4A"], ["#EFE4F5", "#6B3F8A"], ["#FAECE7", "#A3452B"]];
   var KEY = "cornerloaf.desk.v1";
   var state = load();
 
@@ -151,7 +152,8 @@
 
   function renderCard(d, i) {
     var card = el("article", { class: "card", id: d.id, "aria-labelledby": d.id + "-h" });
-    var h = '<div class="card-head"><div class="icon" aria-hidden="true">' + (i + 1) + "</div><div>" +
+    var t = TINTS[i % TINTS.length];
+    var h = '<div class="card-in"><div class="situ"><div class="card-head"><div class="icon" aria-hidden="true" style="background:' + t[0] + ";color:" + t[1] + '">' + (i + 1) + "</div><div>" +
       '<h2 id="' + d.id + '-h">' + esc(d.title) + '</h2><p class="where">' + esc(d.where) + "</p></div></div>";
     h += '<ul class="facts">' + d.facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>";
     if (d.numbers) {
@@ -171,23 +173,30 @@
         sc.criteria.map(function (c) { return esc(c[0]) + " x" + c[1]; }).join(", ") + ".</p>";
     }
     if (d.table) h += '<p class="label">Side by side</p>' + renderTable(d.table.head, d.table.rows, -1);
-    h += '<p class="label" id="' + d.id + '-o">Your decision</p><div class="options" role="group" aria-labelledby="' + d.id + '-o">';
+    h += '</div><div class="decide"><p class="label" id="' + d.id + '-o">Your decision</p><div class="options" role="group" aria-labelledby="' + d.id + '-o">';
     d.options.forEach(function (o) {
       h += '<button type="button" class="opt" data-card="' + d.id + '" data-key="' + o.key + '" aria-pressed="false"><b>' + esc(o.title) +
         (o.key === d.pick ? '<span class="tag">Recommended</span>' : "") + "</b><small>" + esc(o.note) + "</small></button>";
     });
     h += "</div>";
-    h += '<p class="rec"><b>Recommendation: ' + esc(optTitle(d, d.pick)) + ".</b> " + esc(d.why) + "</p>";
-    h += '<p class="chosen" id="' + d.id + '-c"></p>';
+    h += '<p class="rec"><b>Recommended: ' + esc(optTitle(d, d.pick)) + "</b>" + esc(d.why) + "</p>";
+    h += '<p class="chosen" id="' + d.id + '-c"></p></div></div>';
     card.innerHTML = h;
     return card;
   }
 
   function renderStrip() {
-    var strip = document.getElementById("strip");
-    strip.innerHTML = DECISIONS.map(function (d, i) {
-      return '<a href="#' + d.id + '" class="' + (state.answers[d.id] ? "done" : "") + '"><span class="n">' +
-        (state.answers[d.id] ? "&#10003;" : i + 1) + "</span>" + esc(d.short) + "</a>";
+    function dot(d, i) {
+      var t = TINTS[i % TINTS.length], done = !!state.answers[d.id];
+      return '<span class="dot"' + (done ? "" : ' style="background:' + t[0] + ";color:" + t[1] + '"') + ">" + (done ? "&#10003;" : i + 1) + "</span>";
+    }
+    document.getElementById("strip").innerHTML = DECISIONS.map(function (d, i) {
+      return '<a href="#' + d.id + '" class="' + (state.answers[d.id] ? "done" : "") + '">' + dot(d, i) + esc(d.short) + "</a>";
+    }).join("");
+    document.getElementById("side-list").innerHTML = DECISIONS.map(function (d, i) {
+      var a = state.answers[d.id];
+      return '<li><a href="#' + d.id + '" class="' + (a ? "done" : "") + '">' + dot(d, i) + "<span>" + esc(d.short) +
+        "<small>" + (a ? esc(optTitle(d, a)) : "Not decided") + "</small></span></a></li>";
     }).join("");
   }
 
